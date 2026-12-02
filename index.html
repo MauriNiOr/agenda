@@ -357,6 +357,7 @@ body{background:var(--bg);color:var(--ink);font-size:15px}
 .account-meta{color:#b7c6dd;font-size:12px;line-height:1.7;margin:9px 0 0}
 @media(max-width:560px){.account-main{padding:15px}.account-actions .btn{flex:1}.account-state{padding:12px}}
 
+ .headline-actions{display:flex;flex-wrap:wrap;gap:8px}.tag.work{background:#154c50;color:#b1f5e7}.work-card{border-top-color:#5cd9bc}.work-card .exam-actions{flex-wrap:wrap}.tt-work-chip{border-color:#408c87!important;background:#143d42!important;color:#c6fff0!important}.tt-work-chip .chip-date{color:#a5e8dc!important}.tt-work-chip.is-done{opacity:.7}.work-section-title{margin-top:22px}
 </style>
 </head>
 <body>
@@ -369,6 +370,7 @@ body{background:var(--bg);color:var(--ink);font-size:15px}
     <button class="nav-btn" data-view="calendario" aria-label="Calendario"><span class="nav-ico">▣</span><span class="nav-label">Calendario</span></button>
     <button class="nav-btn" data-view="horario" aria-label="Horario"><span class="nav-ico">◷</span><span class="nav-label">Mi horario</span></button>
     <button class="nav-btn" data-view="examenes" aria-label="Exámenes"><span class="nav-ico">✎</span><span class="nav-label">Exámenes</span></button>
+    <button class="nav-btn" data-view="trabajos" aria-label="Trabajos"><span class="nav-ico">▤</span><span class="nav-label">Trabajos</span></button>
     <button class="nav-btn" data-view="festivos" aria-label="Festivos"><span class="nav-ico">☼</span><span class="nav-label">Festivos</span></button>
     <button class="nav-btn" data-view="nube" aria-label="Sincronización en la nube"><span class="nav-ico">☁</span><span class="nav-label">Sincronización</span></button>
     <button class="nav-btn" data-view="cuenta" aria-label="Mi cuenta"><span class="nav-ico">♙</span><span class="nav-label">Mi cuenta</span></button>
@@ -379,22 +381,27 @@ body{background:var(--bg);color:var(--ink);font-size:15px}
 <main class="main">
   <header class="topbar"><div class="top-left"><button type="button" id="mobileMenuToggle" class="mobile-menu-btn" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false">☰</button><div class="crumb">Mi espacio <span style="padding:0 6px">/</span> <strong id="breadNow">Inicio</strong></div></div><div class="top-actions"><div class="date-pill" id="todayLabel"></div><button type="button" class="avatar account-top-btn" id="accountTopBtn" aria-label="Mi cuenta" title="Iniciar sesión">DAW</button></div></header>
   <section id="view-inicio" class="view active">
-    <div class="headline"><div><div class="eyebrow">TU AGENDA PERSONAL</div><h1>Organiza tu semana ✨</h1><p class="subtitle">Tus clases, exámenes y días libres, todo en un mismo lugar.</p></div><button class="btn primary add-exam">＋ Añadir examen</button></div>
+    <div class="headline"><div><div class="eyebrow">TU AGENDA PERSONAL</div><h1>Organiza tu semana ✨</h1><p class="subtitle">Tus clases, exámenes, trabajos y días libres, todo en un mismo lugar.</p></div><div class="headline-actions"><button class="btn primary add-exam">＋ Añadir examen</button><button class="btn add-work">＋ Añadir trabajo</button></div></div>
     <div class="hero"><div><span class="hero-label">CURSO 2026 — 2027</span><h2>Todo listo para un gran curso.</h2><p>Menos sorpresas, más tiempo para estudiar lo importante.</p></div><div class="hero-deco" aria-hidden="true">📚</div></div>
     <div class="stats" id="stats"></div>
-    <div class="panel week-panel" id="homeCalendar"></div><div class="week-supplement"><div class="panel"><div class="panel-title"><h2>📍 Día seleccionado</h2><span class="selected-date" id="selectedLabel"></span></div><div id="selectedContent"></div></div><div class="panel"><div class="panel-title"><h2>📌 Próximos exámenes</h2><button class="btn small ghost" data-goto="examenes">Ver todos</button></div><div id="upcomingExams"></div></div></div>
+    <div class="panel week-panel" id="homeCalendar"></div><div class="week-supplement"><div class="panel"><div class="panel-title"><h2>📍 Día seleccionado</h2><span class="selected-date" id="selectedLabel"></span></div><div id="selectedContent"></div></div><div class="panel"><div class="panel-title"><h2>📌 Próximos exámenes</h2><button class="btn small ghost" data-goto="examenes">Ver todos</button></div><div id="upcomingExams"></div><div class="panel-title work-section-title"><h2>📋 Trabajos pendientes</h2><button class="btn small ghost" data-goto="trabajos">Ver todos</button></div><div id="upcomingWorks"></div></div></div>
   </section>
-  <section id="view-calendario" class="view"><div class="headline"><div><div class="eyebrow">VISIÓN SEMANAL</div><h1>Calendario por semanas</h1><p class="subtitle">Horario de lunes a viernes, con horas, profesores y aulas como en tu horario del instituto. Exámenes de toda la semana debajo.</p></div><button class="btn primary add-exam">＋ Nuevo examen</button></div><div class="panel week-panel" id="fullCalendar"></div><div class="week-supplement"><div class="panel"><div class="panel-title"><h2>Agenda del día</h2><span class="selected-date" id="selectedLabel2"></span></div><div id="selectedContent2"></div></div><div class="panel"><div class="panel-title"><h2>Próximos días libres</h2></div><div id="upcomingHolidays"></div></div></div></section>
+  <section id="view-calendario" class="view"><div class="headline"><div><div class="eyebrow">VISIÓN SEMANAL</div><h1>Calendario por semanas</h1><p class="subtitle">Horario de lunes a viernes, con horas, profesores y aulas como en tu horario del instituto. Exámenes y trabajos de toda la semana debajo.</p></div><div class="headline-actions"><button class="btn primary add-exam">＋ Nuevo examen</button><button class="btn add-work">＋ Nuevo trabajo</button></div></div><div class="panel week-panel" id="fullCalendar"></div><div class="week-supplement"><div class="panel"><div class="panel-title"><h2>Agenda del día</h2><span class="selected-date" id="selectedLabel2"></span></div><div id="selectedContent2"></div></div><div class="panel"><div class="panel-title"><h2>Próximos días libres</h2></div><div id="upcomingHolidays"></div></div></div></section>
   <section id="view-horario" class="view"><div class="headline"><div><div class="eyebrow">CLASES SEMANALES</div><h1>Mi horario</h1><p class="subtitle">De lunes a viernes · DAW1M · Programación con Jaime Bocío.</p></div><span class="pill">Curso 2026/27</span></div><div class="panel"><div class="panel-title"><h2>Horario de clases</h2><span class="subtitle">Desliza horizontalmente en móvil →</span></div><div class="week-wrap" id="weeklySchedule"></div><div class="subject-legend" id="subjectLegend"></div><p class="section-note">Los tramos de Programación se han seleccionado del grupo de <b>Jaime Bocío</b> que aparece en tu horario. Las aulas pueden variar; compruébalas en el centro.</p></div></section>
   <section id="view-examenes" class="view">
     <div class="headline"><div><div class="eyebrow">TUS EVALUACIONES</div><h1>Exámenes y notas</h1><p class="subtitle">Organiza tus próximos exámenes y guarda tus calificaciones una vez pasada la fecha.</p></div><button class="btn primary add-exam">＋ Añadir examen</button></div>
-    <div class="storage-notice">✓ <strong>Guardado automático:</strong> los exámenes y sus notas se conservan en este navegador. Para tenerlos también en el móvil, abre «Sincronización» y conecta GitHub.</div>
+    <div class="storage-notice">✓ <strong>Guardado automático:</strong> los exámenes, trabajos y notas se conservan en este navegador. Para tenerlos también en el móvil, entra en «Mi cuenta».</div>
     <section class="exam-section" aria-labelledby="futureExamTitle"><div class="section-toolbar"><h2 id="futureExamTitle">📅 Próximos exámenes</h2><span class="counter-badge" id="futureExamCount">0 pendientes</span></div><div class="exams-grid" id="examList"></div></section>
     <section class="exam-section past-section" aria-labelledby="pastExamTitle"><div class="section-toolbar"><h2 id="pastExamTitle">📝 Exámenes realizados</h2><span class="counter-badge" id="pastExamCount">0 realizados</span></div><p class="section-explanation">Cuando termine el día de un examen, aparecerá aquí automáticamente. Escribe tu nota del 0 al 10 y pulsa <b>Guardar nota</b>.</p><div class="exams-grid" id="pastExamList"></div></section>
     <div class="backup-tools"><button class="btn small" id="exportBackup">↓ Exportar copia de seguridad</button><button class="btn small" id="importBackup">↑ Importar copia</button><input type="file" id="backupFile" accept="application/json,.json" hidden><button class="btn small" id="exportIcs">▣ Exportar calendario (.ics)</button></div>
     <p class="section-note" id="storageHelpText">Tus exámenes están guardados en este navegador. Si conectas una cuenta en «Mi cuenta», también podrás sincronizarlos con otros dispositivos. No borres los datos del sitio sin descargar antes una copia.</p>
   </section>
-  <section id="view-festivos" class="view"><div class="headline"><div><div class="eyebrow">CALENDARIO ESCOLAR</div><h1>Festivos y vacaciones</h1><p class="subtitle">Cataluña y Reus · Curso escolar 2026–2027.</p></div><button class="btn primary add-holiday">＋ Día libre del centro</button></div><div class="warn">ℹ️ Incluye festivos oficiales y vacaciones escolares. <b>No incluye los 4 días de libre disposición de tu instituto</b> porque dependen del centro. Puedes añadirlos con el botón superior. La fecha final de clases de FP también depende del centro.</div><div class="holiday-grid" id="holidayList"></div><div class="source-row"><a href="https://web.gencat.cat/ca/ciutadania/educacio-formacio/calendari-escolar-catalunya" target="_blank" rel="noopener">↗ Calendario escolar oficial</a><a href="https://treball.gencat.cat/ca/ambits/relacions_laborals/ci/calendari_laboral/calendari-festes-2027/" target="_blank" rel="noopener">↗ Festivos oficiales 2027</a><a href="https://seuelectronica.dipta.cat/calendari-festius?p_p_id=2_WAR_kaleodesignerportlet" target="_blank" rel="noopener">↗ Festivos Reus 2026</a></div></section>
+  <section id="view-trabajos" class="view">
+<div class="headline"><div><div class="eyebrow">TUS ENTREGAS</div><h1>Trabajos y tareas</h1><p class="subtitle">Organiza las fechas de entrega y guarda tus calificaciones.</p></div><button class="btn primary add-work">＋ Añadir trabajo</button></div>
+<section class="exam-section"><div class="section-toolbar"><h2>📋 Trabajos pendientes</h2><span class="counter-badge" id="pendingWorkCount">0 pendientes</span></div><div class="exams-grid" id="pendingWorkList"></div></section>
+<section class="exam-section past-section"><div class="section-toolbar"><h2>✓ Trabajos entregados</h2><span class="counter-badge" id="doneWorkCount">0 entregados</span></div><div class="exams-grid" id="doneWorkList"></div></section>
+<p class="section-note">Tus trabajos se guardan automáticamente y se sincronizan con tu cuenta cuando está conectada.</p></section>
+<section id="view-festivos" class="view"><div class="headline"><div><div class="eyebrow">CALENDARIO ESCOLAR</div><h1>Festivos y vacaciones</h1><p class="subtitle">Cataluña y Reus · Curso escolar 2026–2027.</p></div><button class="btn primary add-holiday">＋ Día libre del centro</button></div><div class="warn">ℹ️ Incluye festivos oficiales y vacaciones escolares. <b>No incluye los 4 días de libre disposición de tu instituto</b> porque dependen del centro. Puedes añadirlos con el botón superior. La fecha final de clases de FP también depende del centro.</div><div class="holiday-grid" id="holidayList"></div><div class="source-row"><a href="https://web.gencat.cat/ca/ciutadania/educacio-formacio/calendari-escolar-catalunya" target="_blank" rel="noopener">↗ Calendario escolar oficial</a><a href="https://treball.gencat.cat/ca/ambits/relacions_laborals/ci/calendari_laboral/calendari-festes-2027/" target="_blank" rel="noopener">↗ Festivos oficiales 2027</a><a href="https://seuelectronica.dipta.cat/calendari-festius?p_p_id=2_WAR_kaleodesignerportlet" target="_blank" rel="noopener">↗ Festivos Reus 2026</a></div></section>
 
 
   <section id="view-cuenta" class="view">
@@ -581,7 +588,7 @@ document.getElementById("todayLabel").textContent=today.toLocaleDateString("es-E
 var options=subjects.map(function(s){return '<option value="'+s.id+'">'+safe(s.name)+'</option>'}).join("");
 document.getElementById("eventSubject").innerHTML=options;
 function toast(message){var el=document.getElementById("toast");el.textContent=message;el.classList.add("show");clearTimeout(toast._timer);toast._timer=setTimeout(function(){el.classList.remove("show")},3500)}
-function titleFor(v){return ({inicio:"Inicio",calendario:"Calendario",horario:"Mi horario",examenes:"Exámenes",festivos:"Festivos",nube:"Sincronización",cuenta:"Mi cuenta"})[v]}
+function titleFor(v){return ({inicio:"Inicio",calendario:"Calendario",horario:"Mi horario",examenes:"Exámenes",trabajos:"Trabajos",festivos:"Festivos",nube:"Sincronización",cuenta:"Mi cuenta"})[v]}
 function showView(v){if(v==="nube"&&accountUser)v="cuenta";activeView=v;document.querySelectorAll(".view").forEach(function(el){el.classList.toggle("active",el.id==="view-"+v)});document.querySelectorAll(".nav-btn").forEach(function(el){el.classList.toggle("active",el.dataset.view===v)});document.getElementById("breadNow").textContent=titleFor(v);window.scrollTo({top:0,behavior:"smooth"});render()}
 document.querySelectorAll("[data-view]").forEach(function(el){el.addEventListener("click",function(){showView(el.dataset.view)})});
 
@@ -618,13 +625,16 @@ document.querySelectorAll("[data-goto]").forEach(function(el){el.addEventListene
 function eventsOn(k){return storage.filter(function(e){return e.date===k})}
 function holidayOn(k){return eventsOn(k).find(function(e){return e.kind==="holiday"})||holidays.get(k)}
 function lessonsOn(k){var d=parseDate(k),w=d.getDay();return holidayOn(k)?[]:(schedule[w]||[]).map(function(s,i){if(!s)return null;return {subject:s,time:slots[i].time,room:rooms[w+"-"+i]||"A103"}}).filter(Boolean)}
-function nextExams(){return storage.filter(function(e){return e.kind==="exam"&&daysUntil(e.date)>=0}).sort(function(a,b){return a.date.localeCompare(b.date)||(a.time||"").localeCompare(b.time||"")})}
+function isWork(e){return e.kind==="exam"&&e.type==="entrega"}
+ function isExam(e){return e.kind==="exam"&&!isWork(e)}
+ function pendingWorks(){return storage.filter(function(e){return isWork(e)&&!e.done}).sort(function(a,b){return a.date.localeCompare(b.date)||(a.time||"").localeCompare(b.time||"")})}
+ function nextExams(){return storage.filter(function(e){return isExam(e)&&daysUntil(e.date)>=0}).sort(function(a,b){return a.date.localeCompare(b.date)||(a.time||"").localeCompare(b.time||"")})}
 function nextHoliday(){var arr=[...holidays.entries()].filter(function(h){return h[0]>=key(today)}).sort(function(a,b){return a[0].localeCompare(b[0])});return arr.length?arr[0]:null}
 function examCount(){return nextExams().length}
 function renderStats(){var n=nextExams()[0],h=nextHoliday();document.getElementById("stats").innerHTML=[
 ["✎",String(examCount()),"Exámenes pendientes"],
 ["◷",n?(daysUntil(n.date)===0?"¡Hoy!":daysUntil(n.date)+" días"):"—","Próximo examen"],
-["★",String(storage.filter(function(e){return e.kind==="exam"&&typeof e.grade==="number"&&Number.isFinite(e.grade)}).length),"Notas registradas"],
+["★",String(storage.filter(function(e){return isExam(e)&&typeof e.grade==="number"&&Number.isFinite(e.grade)}).length),"Notas registradas"],
 ["☼",h?fmt(h[0],{day:"numeric",month:"short"}):"—","Próximo día libre"]
 ].map(function(v){return '<div class="stat"><span class="sym">'+v[0]+'</span><div><strong>'+safe(v[1])+'</strong><small>'+safe(v[2])+'</small></div></div>'}).join("")}
 
@@ -644,7 +654,7 @@ function mobileWeekHtml(weekStart){
  var pieces=[];
  for(var d=0;d<5;d++){
   var date=addDay(weekStart,d),dateKey=key(date);
-  var holiday=holidayOn(dateKey),exams=eventsOn(dateKey).filter(function(e){return e.kind==="exam"});
+  var holiday=holidayOn(dateKey),exams=eventsOn(dateKey).filter(isExam);
   var chunks=[];
   if(holiday){
    chunks.push('<div class="mobile-holiday">☼ '+safe(holiday.title)+' — Sin clases</div>');
@@ -686,7 +696,7 @@ function calHtml(){
  var weeklyExams=[];
  for(var d=0;d<7;d++){
   var date=addDay(weekStart,d),dk=key(date);
-  eventsOn(dk).filter(function(e){return e.kind==="exam"}).forEach(function(e){weeklyExams.push(e)});
+  eventsOn(dk).filter(isExam).forEach(function(e){weeklyExams.push(e)});
   if(d>4)continue;
   var holiday=holidayOn(dk),col=d+2;
   if(holiday){
@@ -694,7 +704,7 @@ function calHtml(){
    continue;
   }
   var classes=lessonsOn(dk);
-  var dayExams=eventsOn(dk).filter(function(e){return e.kind==="exam"});
+  var dayExams=eventsOn(dk).filter(isExam);
   for(var idx=0;idx<schedule[d+1].length;idx++){
    var subjectCode=schedule[d+1][idx],thisSlot=slotGridRow(idx);
    var slotExams=dayExams.filter(function(e){return examSlot(e)===idx});
@@ -714,6 +724,8 @@ function calHtml(){
   strip+=weeklyExams.map(function(e){return '<button type="button" class="tt-exam-chip" data-date="'+e.date+'"><span class="chip-date">'+safe(fmt(e.date,{weekday:"short",day:"numeric",month:"short"}))+'</span><span>'+safe(e.title)+'</span></button>'}).join("");
  }else strip+='<span class="tt-free-weekend">No tienes exámenes apuntados esta semana.</span>';
  strip+='</div></div>';
+ var weeklyWorks=storage.filter(function(e){return isWork(e)&&e.date>=key(weekStart)&&e.date<=key(weekEnd)}).sort(function(a,b){return a.date.localeCompare(b.date)||(a.time||"").localeCompare(b.time||"")});
+ strip+='<div class="tt-exams-strip"><span class="tt-exams-strip-title">▤ TRABAJOS DE ESTA SEMANA · LUNES A DOMINGO</span><div class="tt-exams-items">'+(weeklyWorks.length?weeklyWorks.map(function(e){return '<button type="button" class="tt-exam-chip tt-work-chip'+(e.done?' is-done':'')+'" data-date="'+e.date+'"><span class="chip-date">'+safe(fmt(e.date,{weekday:"short",day:"numeric",month:"short"}))+'</span><span>'+(e.done?'✓ ':'')+safe(e.title)+'</span></button>'}).join(""):'<span class="tt-free-weekend">No tienes trabajos apuntados esta semana.</span>')+'</div></div>';
  return '<div class="week-head"><div><div class="eyebrow" style="margin-bottom:4px">HORARIO SEMANAL · DAW1M</div><span class="week-range">'+safe(range)+'</span></div><div class="week-chooser"><button type="button" class="arrow" data-week="-1" aria-label="Semana anterior">‹</button><button type="button" class="btn small" data-current-week="1">Esta semana</button><button type="button" class="arrow" data-week="1" aria-label="Semana siguiente">›</button></div></div>'+
  '<div class="week-scroll" role="region" aria-label="Horario semanal completo de lunes a viernes" tabindex="0"><div class="timetable-grid">'+cells.join("")+'</div></div>'+mobileWeekHtml(weekStart)+
  strip+'<p class="tt-instructions">Puedes elegir una asignatura para ver el detalle del día. Toda la semana se adapta a la pantalla sin tener que arrastrar hacia los lados.</p>';
@@ -742,7 +754,7 @@ var text=fmt(selected,{weekday:"long",day:"numeric",month:"long"});
 document.getElementById("selectedLabel").textContent=text;document.getElementById("selectedLabel2").textContent=text;
 var list=[],h=holidayOn(selected),events=eventsOn(selected).filter(function(x){return x.kind==="exam"}).sort(function(a,b){return (a.time||"").localeCompare(b.time||"")});
 if(h)list.push('<div class="detail-item"><span class="detail-time">☼</span><div class="detail-content"><b>'+safe(h.title)+'</b><small>'+safe(h.type||"Día libre del centro")+' · Sin clases</small></div></div>');
-events.forEach(function(e){list.push('<div class="detail-item"><span class="detail-time">'+safe(e.time||"Todo el día")+'</span><div class="detail-content"><b>'+safe(e.title)+'</b><small>'+safe((subMap[e.subject]||{}).short||"Actividad")+' · '+safe(e.type||"Examen")+'</small></div><span class="tag exam">EXAMEN</span></div>')});
+events.forEach(function(e){list.push('<div class="detail-item"><span class="detail-time">'+safe(e.time||"Todo el día")+'</span><div class="detail-content"><b>'+safe(e.title)+'</b><small>'+safe((subMap[e.subject]||{}).short||"Actividad")+' · '+safe(e.type||"Examen")+'</small></div><span class="tag '+(isWork(e)?"work":"exam")+'">'+(isWork(e)?(e.done?"ENTREGADO":"TRABAJO"):"EXAMEN")+'</span></div>')});
 lessonsOn(selected).forEach(function(lesson){var s=subMap[lesson.subject];list.push('<div class="detail-item"><span class="detail-time">'+safe(lesson.time)+'</span><div class="detail-content"><b>'+safe(s.short)+'</b><small>'+safe(s.teacher)+' · '+safe(lesson.room)+'</small></div></div>')});
 var html=list.length?'<div class="detail-list">'+list.join("")+'</div>':'<div class="empty"><span class="empty-icon">🌿</span>No hay clases ni eventos este día.</div>';
 document.getElementById("selectedContent").innerHTML=html;document.getElementById("selectedContent2").innerHTML=html;
@@ -750,7 +762,9 @@ document.getElementById("selectedContent").innerHTML=html;document.getElementByI
 function renderUpcoming(){
 var arr=nextExams().slice(0,4);
 document.getElementById("upcomingExams").innerHTML=arr.length?arr.map(function(e){var d=parseDate(e.date),days=daysUntil(e.date);return '<div class="upcoming-row"><div class="date-chip"><b>'+d.getDate()+'</b><small>'+d.toLocaleDateString("es-ES",{month:"short"})+'</small></div><div class="info"><b>'+safe(e.title)+'</b><small>'+safe((subMap[e.subject]||{}).short||"Asignatura")+'</small></div><span class="counter">'+(days===0?"Hoy":days+" d")+'</span></div>'}).join(""):'<div class="empty"><span class="empty-icon">🎉</span>¡No tienes exámenes próximos!<br>Añade el primero cuando sepas la fecha.</div>';
-var next=[...holidays.entries()].filter(function(h){return h[0]>=key(today)}).sort(function(a,b){return a[0].localeCompare(b[0])}).slice(0,4);
+var workArr=pendingWorks().slice(0,4);
+ document.getElementById("upcomingWorks").innerHTML=workArr.length?workArr.map(function(e){var d=parseDate(e.date),days=daysUntil(e.date);return '<div class="upcoming-row"><div class="date-chip"><b>'+d.getDate()+'</b><small>'+safe(d.toLocaleDateString("es-ES",{month:"short"}))+'</small></div><div class="info"><b>'+safe(e.title)+'</b><small>'+safe((subMap[e.subject]||{}).short||"Asignatura")+'</small></div><span class="tag work">'+(days<0?"Atrasado":days===0?"Hoy":days+" d")+'</span></div>'}).join(""):'<div class="empty">No tienes trabajos pendientes.</div>';
+ var next=[...holidays.entries()].filter(function(h){return h[0]>=key(today)}).sort(function(a,b){return a[0].localeCompare(b[0])}).slice(0,4);
 document.getElementById("upcomingHolidays").innerHTML=next.map(function(h){return '<div class="upcoming-row"><div class="date-chip"><b>'+parseDate(h[0]).getDate()+'</b><small>'+fmt(h[0],{month:"short"})+'</small></div><div class="info"><b>'+safe(h[1].title)+'</b><small>'+safe(h[1].type)+'</small></div></div>'}).join("");
 }
 function renderWeek(){
@@ -781,8 +795,8 @@ function examCard(e,isPast){
  '<div class="exam-actions"><button class="btn small" data-edit="'+safe(e.id)+'">✎ Editar examen</button><button class="btn small delete" data-delete="'+safe(e.id)+'" aria-label="Eliminar examen">✕ Eliminar</button></div></article>';
 }
 function renderExams(){
- var upcoming=storage.filter(function(e){return e.kind==="exam"&&daysUntil(e.date)>=0}).sort(function(a,b){return a.date.localeCompare(b.date)||(a.time||"").localeCompare(b.time||"")});
- var history=storage.filter(function(e){return e.kind==="exam"&&daysUntil(e.date)<0}).sort(function(a,b){return b.date.localeCompare(a.date)||(b.time||"").localeCompare(a.time||"")});
+ var upcoming=storage.filter(function(e){return isExam(e)&&daysUntil(e.date)>=0}).sort(function(a,b){return a.date.localeCompare(b.date)||(a.time||"").localeCompare(b.time||"")});
+ var history=storage.filter(function(e){return isExam(e)&&daysUntil(e.date)<0}).sort(function(a,b){return b.date.localeCompare(a.date)||(b.time||"").localeCompare(a.time||"")});
  document.getElementById("futureExamCount").textContent=upcoming.length+" pendiente"+(upcoming.length===1?"":"s");
  document.getElementById("pastExamCount").textContent=history.length+" realizado"+(history.length===1?"":"s");
  document.getElementById("examList").innerHTML=upcoming.length?upcoming.map(function(e){return examCard(e,false)}).join(""):'<div class="empty" style="grid-column:1/-1"><span class="empty-icon">🗓️</span>No tienes exámenes próximos. Pulsa «Añadir examen» para registrar uno.</div>';
@@ -792,7 +806,7 @@ function renderExams(){
    ev.preventDefault();
    var item=storage.find(function(e){return e.id===form.dataset.gradeForm&&e.kind==="exam"});
    if(!item)return;
-   if(daysUntil(item.date)>=0){toast("Podrás guardar la nota cuando haya pasado el día del examen.");return}
+   if(isWork(item)?(!item.done&&!hasGrade(item)):daysUntil(item.date)>=0){toast(isWork(item)?"Marca el trabajo como entregado primero.":"Podrás guardar la nota cuando haya pasado el día del examen.");return}
    var input=form.querySelector('input[name="grade"]');
    var raw=input.value.trim().replace(",",".");
    if(!/^(?:\d{1,2})(?:\.\d{1,2})?$/.test(raw)){toast("Introduce una nota válida de 0 a 10 (máximo dos decimales).");input.focus();return}
@@ -804,7 +818,22 @@ function renderExams(){
  document.querySelectorAll("[data-edit]").forEach(function(btn){btn.addEventListener("click",function(){var e=storage.find(function(x){return x.id===btn.dataset.edit});if(e)openForm(e.kind,e)})});
  document.querySelectorAll("[data-delete]").forEach(function(btn){btn.addEventListener("click",function(){var e=storage.find(function(x){return x.id===btn.dataset.delete});if(e&&confirm("¿Eliminar «"+e.title+"»?")){storage=storage.filter(function(x){return x.id!==e.id});save();render();toast("Examen eliminado")}})});
 }
-function renderHolidays(){
+function workCard(e){
+ var grade=hasGrade(e)?e.grade:null;
+ var gradeBlock=e.done||grade!==null?'<div class="grade-area"><div class="grade-header"><b>🏅 Calificación</b><span class="grade-pill">'+safe(gradeLabel(e))+'</span></div><form class="grade-form" data-grade-form="'+safe(e.id)+'"><label class="sr-only" for="work-grade-'+safe(e.id)+'">Nota del trabajo</label><input id="work-grade-'+safe(e.id)+'" name="grade" inputmode="decimal" type="text" maxlength="5" placeholder="Ej. 7,5" value="'+(grade!==null?safe(String(grade).replace(".",",")):"")+'" required><button class="btn save-grade" type="submit">Guardar nota</button></form></div>':"";
+ return '<article class="exam-card work-card'+(e.done?" past-card":"")+'"><div class="exam-head"><span class="tag work">Trabajo</span><span class="exam-meta">'+safe(e.done?"✓ Entregado":statusTag(e))+'</span></div><h3>'+safe(e.title)+'</h3><p>'+safe(e.notes||"Sin descripción adicional.")+'</p><div class="exam-meta meta-strong">📚 '+safe((subMap[e.subject]||{}).name||"Asignatura")+'</div><div class="exam-meta meta-strong" style="margin-top:8px">📅 Entrega: '+safe(fmt(e.date,{weekday:"long",day:"numeric",month:"long",year:"numeric"}))+' · '+safe(e.time||"Sin hora")+'</div><div class="exam-meta" style="margin-top:8px">Prioridad: '+safe(e.priority||"media")+'</div>'+gradeBlock+'<div class="exam-actions"><button type="button" class="btn small" data-work-toggle="'+safe(e.id)+'">'+(e.done?"Volver a pendiente":"✓ Marcar entregado")+'</button><button type="button" class="btn small" data-work-edit="'+safe(e.id)+'">✎ Editar</button><button type="button" class="btn small delete" data-work-delete="'+safe(e.id)+'">✕ Eliminar</button></div></article>';
+ }
+ function renderWorks(){
+ var pending=pendingWorks(),done=storage.filter(function(e){return isWork(e)&&e.done}).sort(function(a,b){return b.date.localeCompare(a.date)});
+ document.getElementById("pendingWorkCount").textContent=pending.length+" pendientes";
+ document.getElementById("doneWorkCount").textContent=done.length+" entregados";
+ document.getElementById("pendingWorkList").innerHTML=pending.length?pending.map(workCard).join(""):'<div class="empty" style="grid-column:1/-1">No tienes trabajos pendientes. Pulsa «Añadir trabajo».</div>';
+ document.getElementById("doneWorkList").innerHTML=done.length?done.map(workCard).join(""):'<div class="empty" style="grid-column:1/-1">Aquí aparecerán los trabajos que marques como entregados.</div>';
+ document.querySelectorAll("[data-work-toggle]").forEach(function(b){b.addEventListener("click",function(){var e=storage.find(function(x){return isWork(x)&&x.id===b.dataset.workToggle});if(e){e.done=!e.done;save();render();toast(e.done?"Trabajo marcado como entregado":"Trabajo pendiente de nuevo")}})});
+ document.querySelectorAll("[data-work-edit]").forEach(function(b){b.addEventListener("click",function(){var e=storage.find(function(x){return isWork(x)&&x.id===b.dataset.workEdit});if(e)openForm("work",e)})});
+ document.querySelectorAll("[data-work-delete]").forEach(function(b){b.addEventListener("click",function(){var e=storage.find(function(x){return isWork(x)&&x.id===b.dataset.workDelete});if(e&&confirm("¿Eliminar «"+e.title+"»?")){storage=storage.filter(function(x){return x.id!==e.id});save();render();toast("Trabajo eliminado")}})});
+ }
+ function renderHolidays(){
 var all=holidayRaw.map(function(h){return {date:h[0],title:h[1],type:h[2],id:null}}).concat([
 {date:"2026-12-22",title:"Inicio de vacaciones de Navidad",type:"Hasta el 7 de enero de 2027"},
 {date:"2027-03-20",title:"Inicio de vacaciones de Semana Santa",type:"Hasta el 29 de marzo de 2027"}]).concat(storage.filter(function(e){return e.kind==="holiday"}).map(function(e){return {date:e.date,title:e.title,type:"Día libre del centro",id:e.id}}));
@@ -813,47 +842,52 @@ document.getElementById("holidayList").innerHTML=all.map(function(h){var d=parse
 document.querySelectorAll("[data-edit-holiday]").forEach(function(el){el.addEventListener("click",function(){var e=storage.find(function(x){return x.id===el.dataset.editHoliday});if(e)openForm("holiday",e)})});
 document.querySelectorAll("[data-del-holiday]").forEach(function(el){el.addEventListener("click",function(){var e=storage.find(function(x){return x.id===el.dataset.delHoliday});if(e&&confirm("¿Eliminar este día libre?")){storage=storage.filter(function(x){return x.id!==e.id});save();render()}})});
 }
-function render(){renderStats();renderCalendar();renderDetail();renderUpcoming();renderExams();renderHolidays()}
+function render(){renderStats();renderCalendar();renderDetail();renderUpcoming();renderWorks();renderExams();renderHolidays()}
 function openForm(kind,existing){
 document.getElementById("eventForm").reset();
-var isHoliday=kind==="holiday";document.getElementById("modalTitle").textContent=existing?"Editar "+(isHoliday?"día libre":"examen"):(isHoliday?"Añadir día libre del centro":"Añadir examen");
+var isHoliday=kind==="holiday",isTask=kind==="work";document.getElementById("modalTitle").textContent=existing?"Editar "+(isHoliday?"día libre":isTask?"trabajo":"examen"):(isHoliday?"Añadir día libre del centro":isTask?"Añadir trabajo":"Añadir examen");
 document.getElementById("eventKind").value=kind;document.getElementById("eventId").value=existing?existing.id:"";
 ["subjectField","timeField","priorityField","typeField"].forEach(function(f){document.getElementById(f).style.display=isHoliday?"none":""});
 document.getElementById("eventSubject").required=!isHoliday;
-document.getElementById("eventTitle").placeholder=isHoliday?"Ej. Día de libre disposición":"Ej. Examen de arrays en PHP";
+ document.getElementById("typeField").style.display=isHoliday||isTask?"none":"";
+ document.querySelector('label[for="eventTitle"]').textContent=isHoliday?"Nombre del día libre *":isTask?"Nombre del trabajo *":"Nombre del examen *";
+ document.querySelector('label[for="eventDate"]').textContent=isTask?"Fecha de entrega *":"Fecha *";
+ document.querySelector('label[for="eventTime"]').textContent=isTask?"Hora límite (opcional)":"Hora";
+document.getElementById("eventTitle").placeholder=isHoliday?"Ej. Día de libre disposición":isTask?"Ej. Actividad de PHP":"Ej. Examen de arrays en PHP";
 document.getElementById("eventDate").value=existing?existing.date:selected;
 document.getElementById("eventTitle").value=existing?existing.title:"";
 document.getElementById("eventSubject").value=existing&&existing.subject?existing.subject:"program";
-document.getElementById("eventTime").value=existing&&existing.time?existing.time:"09:00";
+document.getElementById("eventTime").value=existing?(existing.time||""):(isTask?"":"09:00");
 document.getElementById("eventPriority").value=existing&&existing.priority?existing.priority:"media";
-document.getElementById("eventType").value=existing&&existing.type?existing.type:"examen";
+document.getElementById("eventType").value=isTask?"entrega":existing&&existing.type?existing.type:"examen";
 document.getElementById("eventNotes").value=existing?existing.notes||"":"";
-document.getElementById("formHelp").textContent=isHoliday?"Este día aparecerá sin clases en tu calendario.":"Los datos se guardan en este navegador, no en GitHub.";
+document.getElementById("formHelp").textContent=isHoliday?"Este día aparecerá sin clases en tu calendario.":"Se guardará en este navegador y se sincronizará si tienes una cuenta conectada.";
 document.getElementById("modalBackdrop").classList.add("open");document.body.style.overflow="hidden";setTimeout(function(){document.getElementById("eventTitle").focus()},50)
 }
 function closeForm(){document.getElementById("modalBackdrop").classList.remove("open");document.body.style.overflow=""}
 document.querySelectorAll(".add-exam").forEach(function(el){el.addEventListener("click",function(){openForm("exam")})});
-document.querySelectorAll(".add-holiday").forEach(function(el){el.addEventListener("click",function(){openForm("holiday")})});
+document.querySelectorAll(".add-work").forEach(function(el){el.addEventListener("click",function(){openForm("work")})});
+ document.querySelectorAll(".add-holiday").forEach(function(el){el.addEventListener("click",function(){openForm("holiday")})});
 document.getElementById("closeModal").addEventListener("click",closeForm);
 document.getElementById("cancelModal").addEventListener("click",closeForm);
 document.getElementById("modalBackdrop").addEventListener("click",function(e){if(e.target===e.currentTarget)closeForm()});
 window.addEventListener("keydown",function(e){if(e.key==="Escape")closeForm()});
 document.getElementById("eventForm").addEventListener("submit",function(e){
 e.preventDefault();var kind=document.getElementById("eventKind").value,evId=document.getElementById("eventId").value;
-var obj={id:evId||id(),kind:kind,title:document.getElementById("eventTitle").value.trim(),date:document.getElementById("eventDate").value,notes:document.getElementById("eventNotes").value.trim()};
+var obj={id:evId||id(),kind:kind==="work"?"exam":kind,title:document.getElementById("eventTitle").value.trim(),date:document.getElementById("eventDate").value,notes:document.getElementById("eventNotes").value.trim()};
 if(!obj.title||!obj.date){toast("Rellena el nombre y la fecha.");return}
-if(kind==="exam"){var old=evId?storage.find(function(x){return x.id===evId}):null;obj.subject=document.getElementById("eventSubject").value;obj.time=document.getElementById("eventTime").value;obj.priority=document.getElementById("eventPriority").value;obj.type=document.getElementById("eventType").value;obj.done=old?!!old.done:false;if(old&&hasGrade(old))obj.grade=old.grade}
+if(kind==="exam"||kind==="work"){var old=evId?storage.find(function(x){return x.id===evId}):null;obj.subject=document.getElementById("eventSubject").value;obj.time=document.getElementById("eventTime").value;obj.priority=document.getElementById("eventPriority").value;obj.type=kind==="work"?"entrega":document.getElementById("eventType").value;obj.done=old?!!old.done:false;if(old&&hasGrade(old))obj.grade=old.grade}
 if(evId)storage=storage.map(function(v){return v.id===evId?obj:v});else storage.push(obj);
-save();closeForm();displayed=startOfWeek(parseDate(obj.date));selected=obj.date;render();toast(kind==="holiday"?"Día libre guardado":"Examen guardado correctamente");
+save();closeForm();displayed=startOfWeek(parseDate(obj.date));selected=obj.date;render();toast(kind==="holiday"?"Día libre guardado":isWork(obj)?"Trabajo guardado correctamente":"Examen guardado correctamente");
 });
 
 function download(name,text,type){var blob=new Blob([text],{type:type});var url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1000)}
 document.getElementById("exportBackup").addEventListener("click",function(){download("daw-planner-copia-"+key(today)+".json",JSON.stringify({version:1,events:storage},null,2),"application/json");toast("Copia de seguridad descargada")});
 document.getElementById("importBackup").addEventListener("click",function(){document.getElementById("backupFile").click()});
-document.getElementById("backupFile").addEventListener("change",function(e){var f=e.target.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){try{var d=JSON.parse(rd.result),arr=Array.isArray(d)?d:d.events;if(!Array.isArray(arr)||arr.some(function(x){return !validEvent(x)}))throw Error();if(!confirm("Se añadirán los exámenes de la copia sin borrar los que ya tienes. ¿Continuar?"))return;var currentIds=new Set(storage.map(function(x){return x.id}));var count=0;arr.forEach(function(item){if(!currentIds.has(item.id)){storage.push(item);currentIds.add(item.id);count++}});save();render();toast("Importación completada: "+count+" eventos nuevos, ninguno borrado")}catch(err){toast("No se pudo leer el archivo JSON")}};rd.readAsText(f);e.target.value=""});
+document.getElementById("backupFile").addEventListener("change",function(e){var f=e.target.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){try{var d=JSON.parse(rd.result),arr=Array.isArray(d)?d:d.events;if(!Array.isArray(arr)||arr.some(function(x){return !validEvent(x)}))throw Error();if(!confirm("Se añadirán los eventos de la copia sin borrar los que ya tienes. ¿Continuar?"))return;var currentIds=new Set(storage.map(function(x){return x.id}));var count=0;arr.forEach(function(item){if(!currentIds.has(item.id)){storage.push(item);currentIds.add(item.id);count++}});save();render();toast("Importación completada: "+count+" eventos nuevos, ninguno borrado")}catch(err){toast("No se pudo leer el archivo JSON")}};rd.readAsText(f);e.target.value=""});
 function icsDate(k,t){return k.replace(/-/g,"")+(t?"T"+t.replace(":","")+"00":"")}
 function icsEsc(s){return String(s||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n")}
-document.getElementById("exportIcs").addEventListener("click",function(){var out=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//DAW Planner//ES","CALSCALE:GREGORIAN","X-WR-CALNAME:DAW Planner"];storage.forEach(function(e){out.push("BEGIN:VEVENT","UID:"+e.id+"@daw-planner","DTSTAMP:"+icsDate(key(today),"00:00")+"Z","SUMMARY:"+icsEsc(e.title),"DESCRIPTION:"+icsEsc(e.notes||""));if(e.kind==="holiday"){out.push("DTSTART;VALUE=DATE:"+icsDate(e.date),"DTEND;VALUE=DATE:"+icsDate(key(addDay(parseDate(e.date),1))))}else{out.push("DTSTART:"+icsDate(e.date,e.time||"09:00"),"DTEND:"+icsDate(e.date,e.time||"09:00"))}out.push("END:VEVENT")});out.push("END:VCALENDAR");download("daw-planner-eventos.ics",out.join("\r\n"),"text/calendar");toast("Archivo .ics descargado")});
+document.getElementById("exportIcs").addEventListener("click",function(){var out=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//DAW Planner//ES","CALSCALE:GREGORIAN","X-WR-CALNAME:DAW Planner"];storage.forEach(function(e){out.push("BEGIN:VEVENT","UID:"+e.id+"@daw-planner","DTSTAMP:"+icsDate(key(today),"00:00")+"Z","SUMMARY:"+icsEsc(e.title),"DESCRIPTION:"+icsEsc(e.notes||""));if(e.kind==="holiday"||(isWork(e)&&!e.time)){out.push("DTSTART;VALUE=DATE:"+icsDate(e.date),"DTEND;VALUE=DATE:"+icsDate(key(addDay(parseDate(e.date),1))))}else{out.push("DTSTART:"+icsDate(e.date,e.time||"09:00"),"DTEND:"+icsDate(e.date,e.time||"09:00"))}out.push("END:VEVENT")});out.push("END:VCALENDAR");download("daw-planner-eventos.ics",out.join("\r\n"),"text/calendar");toast("Archivo .ics descargado")});
 window.addEventListener("focus",function(){var current=new Date();current.setHours(0,0,0,0);if(key(current)!==key(today)){var oldWeek=key(startOfWeek(today));today=current;if(key(startOfWeek(today))!==oldWeek){displayed=startOfWeek(today);selected=key(today)}document.getElementById("todayLabel").textContent=today.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"});render()}});
 
 /* Nube GitHub cifrada: sincronización optativa, siempre conservando localStorage */
@@ -1060,7 +1094,7 @@ function refreshAccountUi(){
  top.textContent=connected?(accountUser.email||"?").slice(0,2).toUpperCase():"DAW";
  top.title=connected?"Mi cuenta: "+(accountUser.email||""):"Iniciar sesión";
  document.getElementById("storageHelpText").textContent=connected?
-  "Tus exámenes se guardan en la copia local de esta cuenta y se sincronizan con Supabase cuando hay conexión. En Exámenes puedes exportar una copia.":
+  "Tus exámenes y trabajos se guardan en la copia local de esta cuenta y se sincronizan con Supabase cuando hay conexión. En Exámenes puedes exportar una copia.":
   "Tus exámenes antiguos siguen guardados en este navegador. Al entrar con tu cuenta, podrás elegir si deseas copiarlos. Tu amigo tendrá sus propios datos.";
  if(!enabled)accountStatus("Registro pendiente de activar","Falta configurar Supabase. Mientras tanto tu agenda local sigue funcionando.");
  else if(!connected)accountStatus("Sin iniciar sesión","Puedes seguir usando la agenda local o crear una cuenta cuando quieras.");
@@ -1226,7 +1260,7 @@ async function runAccountSync(announce){
   }
   if(!successful)throw Error("Otro dispositivo modificó la agenda. Inténtalo de nuevo.");
   accountStatus("✓ Agenda sincronizada","Cuenta "+(accountUser.email||"")+" · "+new Date().toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"}));
-  if(announce)toast("Tus exámenes y notas ya están sincronizados con tu cuenta.");
+  if(announce)toast("Tus exámenes, trabajos y notas ya están sincronizados con tu cuenta.");
  }catch(e){
   accountStatus("⚠ Datos guardados localmente","No se ha podido conectar: "+String(e.message||e)+". Tus datos siguen en este navegador.");
   if(announce)toast("No se pudo sincronizar. Tus datos locales no se han borrado.");
